@@ -177,7 +177,7 @@ dashboard next to your clicks and traffic sources, and the list exports to CSV w
 Capture only — we never send campaigns for you.</p>
 
 <section class="hero"><h2>Ready when you are</h2>
-<p class="sub">DM “LINK” to start.</p><p class="sub" style="margin-top:14px">Questions? Email <a class="support-link" href="mailto:support@decktechstudios.com" data-track="Support email — CTA">support@decktechstudios.com</a></p></section>
+<p class="sub">Email <a class="support-link" href="mailto:support@decktechstudios.com?subject=Start%20my%20DeckTech%20page" data-track="Support email — CTA">support@decktechstudios.com</a> to start.</p></section>
 <footer>DeckTech Studios · decktechstudios.com · <a href="mailto:support@decktechstudios.com" data-track="Support email — footer">support@decktechstudios.com</a></footer>
 </div>
 <script>
@@ -249,7 +249,7 @@ Capture only — we never send campaigns for you.</p>
       hero.addEventListener('pointermove',onMove);
       return function(){hero.removeEventListener('pointermove',onMove);cancelAnimationFrame(raf);};
     },[]);
-    var labels=[['🛍 ','Shop'],['🎧 ','Listen'],['📅 ','Book me'],['💬 ','DM “LINK”']];
+    var labels=[['🛍 ','Shop'],['🎧 ','Listen'],['📅 ','Book me'],['💬 ','Email us']];
     return h('div',{ref:ref,style:{position:'absolute',inset:0}},
       labels.map(function(l,i){return h('span',{key:i,className:'chip chip-'+i},l[0],h('b',null,l[1]));}));
   }
@@ -337,7 +337,7 @@ window.DECKTECH_SQUARE_LINKS={
       a.removeAttribute('aria-disabled');
     }else{
       a.removeAttribute('href');
-      a.title='Checkout opening soon — DM LINK to start';
+      a.title='Checkout opening soon — email support@decktechstudios.com to start';
       a.addEventListener('click',function(e){e.preventDefault();});
     }
   });
