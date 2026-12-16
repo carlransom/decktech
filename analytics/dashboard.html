@@ -29,25 +29,40 @@ h2{font-size:1.05rem;margin:0 0 12px}
 table{width:100%;border-collapse:collapse;font-size:.9rem}td,th{padding:7px 6px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
 #status{margin:14px 0;color:var(--muted)}
 .empty{padding:26px;text-align:center;color:var(--muted)}
+[hidden]{display:none!important}
+a.logo{color:var(--text);text-decoration:none}
+.navlinks a{color:var(--text);text-decoration:none;font-weight:700;border:1px solid var(--border);background:var(--card);border-radius:999px;padding:8px 14px}
+.navlinks a:hover{border-color:var(--gold)}
+#dashControls{margin-top:16px}
+.gate{max-width:560px;margin:40px auto 0;text-align:center}
+#authBar>.controls{justify-content:space-between}
+#authBar.gate>.controls{justify-content:center;flex-direction:column}
+footer nav{margin-top:28px;justify-content:center}
 </style></head><body><div class="wrap">
-<nav><div class="logo">DECK<span>TECH</span> ANALYTICS</div>
-<div class="controls">
+<nav aria-label="Main"><a class="logo" href="../">DECK<span>TECH</span> ANALYTICS</a>
+<div class="controls navlinks">
+  <a href="../">Home</a><a href="../#tiers">Pricing</a><a href="../faq.html">FAQ</a>
+  <a href="mailto:support@decktechstudios.com">Support</a>
+  <button id="signOut" type="button" hidden>Sign out</button>
+</div></nav>
+<div class="controls" id="dashControls" hidden>
   <input id="siteId" size="18" aria-label="Site ID" placeholder="site id">
   <button data-days="7">7 days</button><button data-days="30" class="on">30 days</button><button data-days="0">All</button>
   <button id="refresh">Refresh</button><button id="csv">Export events CSV</button><button id="csvSubs">Export emails CSV</button>
-</div></nav>
-<section class="panel" id="authBar" style="margin-top:14px">
-  <div class="controls" style="justify-content:space-between">
+</div>
+<section class="panel gate" id="authBar" style="margin-top:14px">
+  <div class="controls">
     <div id="authState">Checking sign-in…</div>
     <div class="controls">
       <span id="googleBtn"></span>
       <select id="sitePick" aria-label="Your site" style="display:none"></select>
-      <button id="signOut" style="display:none">Sign out</button>
+      <button id="ownerSignIn" type="button" hidden>Owner sign-in</button>
     </div>
   </div>
   <p class="muted small" id="authHint" style="margin:8px 0 0">Premium clients: sign in with the Google account you bought with — your dashboard shows only your site. No password is stored here; Google handles sign-in.</p>
 </section>
-<p id="status">Loading…</p>
+<main id="dashboardMain" hidden>
+<p id="status">Checking sign-in…</p>
 <section class="kpis">
   <div class="kpi"><b id="kViews">–</b><span>Page views</span></div>
   <div class="kpi"><b id="kVisitors">–</b><span>Unique visitors</span></div>
@@ -71,16 +86,19 @@ table{width:100%;border-collapse:collapse;font-size:.9rem}td,th{padding:7px 6px;
 <p class="muted small">Export the emails CSV and import it into the email provider of your choice.
 Consent text + timestamp are kept with every signup. Remove deletes the record.</p></section>
 <section class="panel" style="margin-top:14px"><h2>Recent events</h2><div id="recent"></div></section>
-<p class="muted small">Phase 1: page views, link clicks, traffic source, device/browser. Phase 2: email capture only — subscribers are stored, never emailed from here. No cookies, no IP addresses stored, Do Not Track honored.
-Local preview reads this browser's stored events; deployed, clients sign in with Google and see only their own site (admin key remains as owner fallback).</p>
-<div class="controls">
+<div class="controls" id="adminTools" hidden>
   <button id="demo">Load labeled demo data</button>
   <button id="clearLocal">Clear local data</button>
   <button id="setKey">Set admin key</button>
 </div>
+</main>
+<footer><nav class="navlinks" aria-label="Footer">
+  <a href="../">Home</a><a href="../faq.html">FAQ</a><a href="../privacy.html">Privacy</a>
+  <a href="../legal.html">Legal / Terms</a><a href="mailto:support@decktechstudios.com">support@decktechstudios.com</a>
+</nav></footer>
 </div>
 <script>/* Phase 3: paste the Google OAuth client ID here (public value, not a secret).
-   Same value goes in the API app setting GOOGLE_CLIENT_ID. See README-phase3.md. */
+   Same value goes in the API app setting GOOGLE_CLIENT_ID. */
 window.DECKTECH_GOOGLE_CLIENT_ID='';</script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
@@ -187,14 +205,27 @@ function loadLocal(){
   render();
 }
 function adminKey(){try{return sessionStorage.getItem('decktech-admin-key')||''}catch(e){return ''}}
+function isFile(){return location.protocol==='file:'}
+function authorized(){return isFile()||!!(me&&me.authenticated&&(me.role==='admin'||me.role==='client'))}
+function applyGate(){
+  var ok=authorized();
+  $('dashboardMain').hidden=!ok;
+  $('dashControls').hidden=!ok;
+  $('signOut').hidden=isFile()||!((me&&me.authenticated)||adminKey());
+  $('ownerSignIn').hidden=ok||isFile();
+  $('adminTools').hidden=!(isFile()||(me&&me.role==='admin'));
+  $('authBar').classList.toggle('gate',!ok);
+  if(!ok){events=[];subscribers=[]}
+}
 function loadSubs(){
+  if(!authorized())return;
   if(location.protocol==='file:'){loadLocalSubs();render();return}
   var key=adminKey();
   fetch('/api/subscribers'+(siteId()?'?siteId='+encodeURIComponent(siteId()):''),
         {headers:authHeaders()})
     .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
     .then(function(data){subscribers=data.subscribers||[];subsNote='Live Azure subscribers';render()})
-    .catch(function(){loadLocalSubs();render()});
+    .catch(function(){subscribers=[];subsNote='Could not load subscribers — sign in again and Refresh.';render()});
 }
 function removeSub(sid,email){
   if(!confirm('Remove '+email+' from the list? This deletes the record.'))return;
@@ -211,9 +242,10 @@ function removeSub(sid,email){
   fetch('/api/subscribers?siteId='+encodeURIComponent(sid)+'&email='+encodeURIComponent(email),
         {method:'DELETE',headers:authHeaders()})
     .then(function(r){if(!r.ok)throw new Error(r.status);dropLocal()})
-    .catch(function(){alert('Could not remove — set the admin key and try again.')});
+    .catch(function(){alert('Could not remove — sign in again and try again.')});
 }
 function load(){
+  if(!authorized())return;
   loadSubs();
   if(location.protocol==='file:'){loadLocal();return}
   var key=adminKey();
@@ -221,7 +253,13 @@ function load(){
         {headers:authHeaders()})
     .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
     .then(function(data){events=data.events||[];sourceNote='Live Azure data';render()})
-    .catch(function(){loadLocal()});
+    .catch(function(err){
+      events=[];
+      if(String(err&&err.message)==='401'||String(err&&err.message)==='403'){
+        me={authenticated:false,role:'none'};renderAuth();
+        $('authState').innerHTML='<b>Sign in required</b> <span class="muted">— your session ended. Sign in again to see your numbers.</span>';
+      }else{$('status').textContent='Could not load live data — Refresh to try again.';render()}
+    });
 }
 document.querySelectorAll('[data-days]').forEach(function(b){
   b.addEventListener('click',function(){
@@ -231,10 +269,12 @@ document.querySelectorAll('[data-days]').forEach(function(b){
 });
 $('refresh').addEventListener('click',load);
 $('siteId').addEventListener('change',load);
-$('setKey').addEventListener('click',function(){
-  var k=prompt('Analytics admin key (stored for this browser session only):');
-  if(k){try{sessionStorage.setItem('decktech-admin-key',k)}catch(e){}loadMe();load()}
-});
+function promptAdminKey(){
+  var k=prompt('Owner admin key (stored for this browser session only):');
+  if(k){try{sessionStorage.setItem('decktech-admin-key',k)}catch(e){}loadMe()}
+}
+$('setKey').addEventListener('click',promptAdminKey);
+$('ownerSignIn').addEventListener('click',promptAdminKey);
 $('clearLocal').addEventListener('click',function(){
   if(confirm('Clear locally stored preview events and subscribers in this browser?')){
     try{localStorage.removeItem(LOCAL_KEY);localStorage.removeItem(SUBS_KEY)}catch(e){}loadLocal();
@@ -298,18 +338,17 @@ function renderAuth(){
   var el=$('authState'), pick=$('sitePick');
   if(location.protocol==='file:'){
     el.innerHTML='<b>Local preview</b> <span class="muted">— Google sign-in activates once deployed on decktechstudios.com. Demo/local data below.</span>';
-    $('googleBtn').style.display='none';return;
+    $('googleBtn').style.display='none';applyGate();return;
   }
   if(me&&me.authenticated&&me.role==='admin'){
     el.innerHTML='Signed in as <b>admin</b>'+(me.email?' ('+esc(me.email)+')':'')+' <span class="muted">— all sites</span>';
   }else if(me&&me.authenticated&&me.role==='client'){
     el.innerHTML='Signed in as <b>'+esc(me.email)+'</b> <span class="muted">— your site'+(me.sites.length>1?'s':'')+': '+esc(me.sites.join(', '))+'</span>';
   }else if(me&&me.authenticated){
-    el.innerHTML='Signed in as <b>'+esc(me.email)+'</b> — <span class="muted">no dashboard on file for this Google account yet. Bought Premium with a different email? Sign out and use that one, or DM LINK and we will hook it up.</span>';
+    el.innerHTML='Signed in as <b>'+esc(me.email)+'</b> — <span class="muted">no dashboard on file for this Google account yet. Bought Premium with a different email? Sign out and use that one, or email support@decktechstudios.com and we will hook it up.</span>';
   }else{
     el.innerHTML='<b>Client login</b> <span class="muted">— sign in with Google to see your numbers.</span>';
   }
-  $('signOut').style.display=(me&&me.authenticated)?'':'none';
   $('googleBtn').style.display=(me&&me.authenticated)?'none':'';
   if(me&&me.role==='client'&&me.sites.length){
     pick.innerHTML=me.sites.map(function(x){return '<option value="'+esc(x)+'">'+esc(x)+'</option>'}).join('');
@@ -321,19 +360,20 @@ function renderAuth(){
     pick.style.display='none';
     $('siteId').readOnly=false;
   }
+  applyGate();
 }
 function loadMe(){
   if(location.protocol==='file:'){renderAuth();return}
   fetch('/api/me',{headers:authHeaders()})
     .then(function(r){return r.json()})
-    .then(function(data){me=data;renderAuth();if(me.role==='client')load();})
-    .catch(function(){renderAuth()});
+    .then(function(data){me=data;renderAuth();if(authorized())load();})
+    .catch(function(){me=null;renderAuth()});
 }
 function initGoogle(){
   if(location.protocol==='file:')return;
   var cid=window.DECKTECH_GOOGLE_CLIENT_ID||'';
   if(!cid){
-    $('authHint').textContent='Google sign-in is not configured yet (client ID pending — see README-phase3.md). Owner fallback: Set admin key below.';
+    $('authHint').textContent='Google sign-in is being set up. Premium clients: email support@decktechstudios.com for your numbers meanwhile.';
     return;
   }
   var tries=0;
@@ -341,7 +381,7 @@ function initGoogle(){
     if(window.google&&google.accounts&&google.accounts.id){
       google.accounts.id.initialize({client_id:cid,callback:function(resp){
         try{sessionStorage.setItem('decktech-id-token',resp.credential)}catch(e){}
-        loadMe();load();
+        loadMe();
       }});
       google.accounts.id.renderButton($('googleBtn'),{theme:'filled_black',size:'large',text:'signin_with',shape:'pill'});
     }else if(++tries<50){setTimeout(wait,200)}
@@ -349,9 +389,9 @@ function initGoogle(){
 }
 $('sitePick').addEventListener('change',function(){$('siteId').value=this.value;load()});
 $('signOut').addEventListener('click',function(){
-  try{sessionStorage.removeItem('decktech-id-token')}catch(e){}
+  try{sessionStorage.removeItem('decktech-id-token');sessionStorage.removeItem('decktech-admin-key')}catch(e){}
   if(window.google&&google.accounts&&google.accounts.id)google.accounts.id.disableAutoSelect();
-  me=null;renderAuth();loadLocal();
+  me=null;events=[];subscribers=[];renderAuth();
 });
 initGoogle();loadMe();
 load();
