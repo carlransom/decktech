@@ -1,0 +1,20 @@
+{
+  "name": "DeckTech Studios",
+  "short_name": "DeckTech",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#120826",
+  "theme_color": "#120826",
+  "icons": [
+    {
+      "src": "/favicon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
