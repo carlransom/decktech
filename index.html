@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeckTech Studios — Custom Link-in-Bio Sites</title>
+<meta name="description" content="Custom link-in-bio sites for creators. Your colors, your products, your own domain. One-time fee, no monthly Linktree bill.">
+<script>
+(function(){try{var t=localStorage.getItem('decktech-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.dataset.theme='light';}}catch(e){}})();
+</script>
+<style>
+:root{color-scheme:dark;--bg:#120826;--text:#fff;--muted:#e8defc;--muted2:#cbbcf2;--muted3:#a892d6;--card:rgba(255,255,255,.07);--border:rgba(255,255,255,.16);--gold:#f5c542;--gold-text:#f5c542;--cta-text:#1a0b33;--alt-border:#8b6fd8;--list:#efe9ff;--price-small:#d9cdf5;--toggle-bg:rgba(255,255,255,.08);--toggle-border:rgba(255,255,255,.25)}
+html[data-theme="light"]{color-scheme:light;--bg:#faf7ff;--text:#1a0b33;--muted:#3d2b63;--muted2:#57447f;--muted3:#6f5d99;--card:#fff;--border:#e2d7f7;--gold:#f5c542;--gold-text:#8a6100;--cta-text:#1a0b33;--alt-border:#6d4fc2;--list:#2c1c52;--price-small:#57447f;--toggle-bg:#fff;--toggle-border:#cdbcf0}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;transition:background-color .25s ease,color .25s ease}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 20px 56px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:6px 0 28px}.logo{font-weight:900;letter-spacing:.04em}.logo span{color:var(--gold-text)}
+.nav-right{display:flex;align-items:center;gap:14px}
+.theme-toggle{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid var(--toggle-border);background:var(--toggle-bg);color:var(--text);font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
+.theme-toggle:hover{border-color:var(--gold)}
+.theme-toggle:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.theme-toggle svg{width:18px;height:18px;flex:none}
+html[data-theme="dark"] .icon-moon{display:none}
+html[data-theme="light"] .icon-sun{display:none}
+.hero{text-align:center;padding:28px 0 10px}h1{font-size:clamp(2rem,6vw,3.6rem);line-height:1.05;margin:.2em 0}.gold{color:var(--gold-text)}
+.sub{max-width:680px;margin:0 auto;color:var(--muted);font-size:1.1rem}
+.cta{display:inline-block;margin:24px 6px 0;padding:14px 26px;border-radius:999px;background:var(--gold);color:var(--cta-text);font-weight:800;text-decoration:none}
+.cta.alt{background:transparent;color:var(--text);border:2px solid var(--alt-border)}
+h2{text-align:center;margin:52px 0 18px;font-size:1.7rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:22px;transition:background-color .25s ease,border-color .25s ease}
+.card img{width:100%;border-radius:14px;display:block}
+.price{font-size:2rem;font-weight:900;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}.price small{font-size:.95rem;font-weight:600;color:var(--price-small)}
+.was{font-size:1.25rem;font-weight:700;color:var(--muted3);text-decoration:line-through;text-decoration-thickness:2px}
+.save{font-size:.78rem;font-weight:900;letter-spacing:.04em;background:var(--gold);color:var(--cta-text);border-radius:999px;padding:3px 9px;align-self:center}
+.sale-badge{display:inline-block;margin:0 0 4px;padding:5px 12px;border:1px solid var(--gold);border-radius:999px;color:var(--gold-text);font-weight:900;font-size:.82rem;letter-spacing:.08em}
+ul{padding-left:1.15em;color:var(--list)}.buy{display:block;text-align:center;margin:18px 0 4px;padding:13px 20px;border-radius:999px;background:var(--gold);color:var(--cta-text);font-weight:900;text-decoration:none}.buy[aria-disabled="true"]{opacity:.55;cursor:not-allowed}.buy:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.pay-note{font-size:.85rem;color:var(--muted2);text-align:center;margin:8px 0 0}
+.note{text-align:center;color:var(--muted2);max-width:720px;margin:18px auto}
+footer{text-align:center;color:var(--muted3);margin-top:56px;font-size:.92rem}
+.compare-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:20px;background:var(--card)}
+table.compare{width:100%;min-width:680px;border-collapse:collapse;text-align:left}
+table.compare th,table.compare td{padding:16px 18px;vertical-align:top;border-bottom:1px solid var(--border)}
+table.compare tr:last-child th,table.compare tr:last-child td{border-bottom:0}
+table.compare thead th{font-size:1.05rem}
+table.compare thead th:nth-child(2){color:var(--gold-text)}
+table.compare tbody th{width:24%;color:var(--muted)}
+table.compare td{width:38%;color:var(--list)}
+.compare .yes{color:var(--gold-text);font-weight:900}
+.compare .tradeoff{color:var(--muted2)}
+@media (max-width:640px){table.compare{min-width:600px}table.compare th,table.compare td{padding:13px 14px}}
+/* React motion layer */
+#react-motion{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;will-change:transform}
+html[data-theme="light"] .orb{opacity:.35}
+.orb-a{width:520px;height:520px;left:-140px;top:-160px;background:radial-gradient(circle at 35% 35%,#8b5cf6,#4c1d95 70%);animation:drift-a 22s ease-in-out infinite alternate}
+.orb-b{width:440px;height:440px;right:-120px;top:12%;background:radial-gradient(circle at 35% 35%,#f5c542,#b45309 72%);opacity:.32;animation:drift-b 26s ease-in-out infinite alternate}
+.orb-c{width:480px;height:480px;left:32%;bottom:-240px;background:radial-gradient(circle at 35% 35%,#ec4899,#701a4d 72%);opacity:.3;animation:drift-c 30s ease-in-out infinite alternate}
+@keyframes drift-a{from{transform:translate(0,0) scale(1)}to{transform:translate(130px,90px) scale(1.14)}}
+@keyframes drift-b{from{transform:translate(0,0) scale(1.1)}to{transform:translate(-110px,130px) scale(.94)}}
+@keyframes drift-c{from{transform:translate(0,0)}to{transform:translate(-90px,-110px) scale(1.12)}}
+.spark{position:absolute;border-radius:50%;background:var(--gold);opacity:0;animation:rise linear infinite}
+@keyframes rise{0%{transform:translateY(20px);opacity:0}12%{opacity:.85}85%{opacity:.5}100%{transform:translateY(-46vh);opacity:0}}
+.hero{position:relative}
+#hero-chips{position:absolute;inset:0;pointer-events:none}
+.chip{position:absolute;padding:8px 16px;border-radius:999px;border:1px solid var(--border);background:var(--card);backdrop-filter:blur(8px);font-weight:800;font-size:.85rem;color:var(--text);box-shadow:0 12px 30px rgba(0,0,0,.22);will-change:transform;white-space:nowrap}
+.chip b{color:var(--gold-text)}
+.chip-0{left:1%;top:16%}.chip-1{right:1%;top:10%}.chip-2{left:4%;bottom:6%}.chip-3{right:4%;bottom:14%}
+@keyframes bob{from{margin-top:0}to{margin-top:-14px}}
+.chip{animation:bob 3.6s ease-in-out infinite alternate}
+.chip-1{animation-duration:4.4s}.chip-2{animation-duration:5s}.chip-3{animation-duration:4s}
+.marquee{overflow:hidden;margin:44px -20px 0;padding:12px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee-track{display:flex;gap:44px;padding-right:44px;width:max-content;animation:scroll-x 26s linear infinite;font-weight:900;letter-spacing:.14em;font-size:.85rem;color:var(--muted2);white-space:nowrap}
+.marquee-track b{color:var(--gold-text)}
+@keyframes scroll-x{to{transform:translateX(-50%)}}
+.reveal{opacity:0;transform:translateY(34px)}
+.reveal.in{opacity:1;transform:none;transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.card{transform-style:preserve-3d}
+.card.tilting{transition:transform .12s ease-out}
+.cta{transition:transform .2s ease,box-shadow .2s ease}
+.cta:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(245,197,66,.35)}
+.sale-badge{position:relative;overflow:hidden}
+.sale-badge::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(245,197,66,.45) 50%,transparent 65%);transform:translateX(-120%);animation:shimmer 3.2s ease-in-out infinite}
+@keyframes shimmer{55%,100%{transform:translateX(120%)}}
+.logo span{display:inline-block;animation:logo-pulse 4s ease-in-out infinite}
+@keyframes logo-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
+@media (max-width:760px){.chip-2,.chip-3{display:none}.chip{font-size:.75rem;padding:6px 12px}}
+@media (prefers-reduced-motion:reduce){body,.card{transition:none}.orb,.spark,.chip,.marquee-track,.sale-badge::after,.logo span{animation:none}.reveal{opacity:1;transform:none}}
+@media (max-width:560px){.domain{display:none}}
+</style></head><body><div id="react-motion" aria-hidden="true"></div><div class="wrap">
+<nav><div class="logo">DECK<span>TECH</span> STUDIOS</div><div class="nav-right"><span class="domain">decktechstudios.com</span><a href="analytics/dashboard.html" data-track="Client login" style="color:var(--text);font-weight:800;text-decoration:none">Client login</a><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" aria-pressed="false"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span id="themeToggleLabel">Light</span></button></div></nav>
+<section class="hero" id="hero">
+<div id="hero-chips" aria-hidden="true"></div>
+<p class="gold" style="font-weight:800;letter-spacing:.12em">CUSTOM LINK-IN-BIO SITES FOR CREATORS</p>
+<h1>Your link in bio should look like <span class="gold">your brand</span>, not a template.</h1>
+<p class="sub">Your colors. Your products. Your own domain. One-time fee — no monthly Linktree bill, no platform logo.</p>
+<a class="cta" href="https://links.freshstartapparel.shop" data-track="Hero — Live demo">See the live demo</a>
+<a class="cta alt" href="#tiers" data-track="Hero — See tiers">See the tiers</a>
+</section>
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
+
+<h2>Three looks, one build</h2>
+<div class="grid">
+<div class="card"><img src="demo-1-fitness-coach.jpg" alt="Neon demo for a fitness coach"><h3>Neon</h3><p>Bold, high-energy. Built for coaches and fitness creators.</p></div>
+<div class="card"><img src="demo-2-musician.jpg" alt="Glass demo for a musician"><h3>Glass</h3><p>Clean glass cards over your artwork. Built for musicians.</p></div>
+<div class="card"><img src="demo-3-beauty.jpg" alt="Blush demo for a beauty creator"><h3>Blush</h3><p>Soft and polished. Built for beauty and lifestyle creators.</p></div>
+</div>
+<p class="note">Plus the Out Loud purple/gold build — live now at links.freshstartapparel.shop. Same structure, reskinned to your niche.</p>
+
+<h2 id="tiers">Pick your tier</h2>
+<p class="note" style="margin-top:-6px"><span class="sale-badge">LAUNCH PRICING — SAVE 50%</span></p>
+<div class="grid">
+<div class="card"><h3>Starter</h3><div class="price"><s class="was" aria-label="Regular price $98">$98</s> <span class="price-now" data-from="98" data-to="49">$49</span> <small>one-time</small> <span class="save">Save 50%</span></div>
+<ul><li>One page in your colors, up to 6 link buttons</li><li>Social icons row, mobile-first</li><li>Your own domain (about $10–15/yr, yours to keep)</li><li>1 revision round · 2–3 days</li></ul><a class="buy" data-square-tier="starter" data-track="Buy Starter $49" aria-disabled="true">Buy Starter — $49</a><p class="pay-note">Secure checkout by Square</p></div>
+<div class="card" style="border-color:#f5c542"><h3>Signature</h3><div class="price"><s class="was" aria-label="Regular price $198">$198</s> <span class="price-now" data-from="198" data-to="99">$99</span> <small>one-time</small> <span class="save">Save 50%</span></div>
+<ul><li>Everything in Starter, plus animated background and hero product card</li><li>Glass buttons, hover effects, cycling photo ring</li><li>Up to 10 links, product cards with prices</li><li>2 revision rounds · 3–5 days</li></ul><a class="buy" data-square-tier="signature" data-track="Buy Signature $99" aria-disabled="true">Buy Signature — $99</a><p class="pay-note">Secure checkout by Square</p></div>
+<div class="card"><h3>Premium</h3><div class="price"><s class="was" aria-label="Regular price $298">$298</s> <span class="price-now" data-from="298" data-to="149">$149</span> <small>one-time</small> <span class="save">Save 50%</span></div>
+<ul><li>Everything in Signature, plus domain setup done for you</li><li>Email capture + Google sign-in analytics dashboard — subscribers, views, link clicks, traffic sources, devices; only you see your numbers</li><li>30 days of small updates included</li></ul><a class="buy" data-square-tier="premium" data-track="Buy Premium $149" aria-disabled="true">Buy Premium — $149</a><p class="pay-note">Secure checkout by Square</p></div>
+</div>
+<p class="note">Optional care plan: $15/mo for up to 4 small updates a month. <a data-square-tier="carePlan" data-track="Buy Care Plan $15/mo" aria-disabled="true" style="color:var(--gold-text);font-weight:800">Start care plan via Square</a>. Cancel anytime — the site and domain stay yours either way.</p>
+
+<h2>DeckTech vs. Linktree — straight up</h2>
+<p class="note" style="margin-top:-6px">Linktree is a good tool. The question is whether you want to rent a template every month, or own a page built around your brand.</p>
+<div class="compare-wrap">
+<table class="compare">
+<thead><tr><th scope="col">What matters</th><th scope="col">DeckTech Studios</th><th scope="col">Linktree</th></tr></thead>
+<tbody>
+<tr><th scope="row">The look</th><td><span class="yes">✓</span> Custom colors, photos, products, and motion built for your niche.</td><td>Fast templates and themes, but your page still lives inside their look and rules.</td></tr>
+<tr><th scope="row">Cost</th><td><span class="yes">✓</span> One-time build fee. Your domain is about $10–15 a year and stays yours.</td><td>Free to start; premium features mean a monthly subscription that keeps billing.</td></tr>
+<tr><th scope="row">Ownership</th><td><span class="yes">✓</span> Your domain, your page, no platform logo. Cancel the care plan and the site stays yours.</td><td>Your audience lands on Linktree’s platform, with features and branding tied to your plan.</td></tr>
+<tr><th scope="row">Selling</th><td><span class="yes">✓</span> Product cards with prices and buttons that send buyers straight to your shop or checkout.</td><td>Link buttons work well, but the page is built around links first, not your storefront.</td></tr>
+<tr><th scope="row">Analytics + email</th><td><span class="yes">✓</span> Premium includes a Google sign-in dashboard — views, clicks, traffic sources, devices, email capture, and a list you can export.</td><td>Analytics and audience tools are available, with the deeper features behind paid plans.</td></tr>
+<tr><th scope="row">Making changes</th><td class="tradeoff">Trade-off: no DIY editor yet. Small updates come through the optional $15/mo care plan, so changes are handled for you — not instant.</td><td><span class="yes">✓</span> Edit links yourself anytime and see changes immediately.</td></tr>
+<tr><th scope="row">Getting started</th><td class="tradeoff">Trade-off: a custom build takes 2–5 days depending on tier, and you pay upfront.</td><td><span class="yes">✓</span> Sign up and publish in minutes, with a free tier to test the waters.</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note"><strong>Bottom line:</strong> pick Linktree if you want free, instant, and do-it-yourself. Pick DeckTech if you want your own domain, your own look, and no monthly platform bill.</p>
+
+<h2>DeckTech vs. Beacons — straight up</h2>
+<p class="note" style="margin-top:-6px">Beacons packs more into one account than almost anybody — page, store, media kit, email. The catch is in the fees and the monthly tiers. (Beacons prices as of December 2026.)</p>
+<div class="compare-wrap">
+<table class="compare">
+<thead><tr><th scope="col">What matters</th><th scope="col">DeckTech Studios</th><th scope="col">Beacons</th></tr></thead>
+<tbody>
+<tr><th scope="row">The look</th><td><span class="yes">✓</span> A page designed around your brand — your colors, photos, products, and motion, not a block layout.</td><td>Unlimited links and heavy customization, but you are arranging their blocks inside their system.</td></tr>
+<tr><th scope="row">Cost</th><td><span class="yes">✓</span> One-time build fee, then your domain at about $10–15 a year. No monthly platform bill.</td><td>Free to start, then $10, $30, or $100 a month depending on tier — every month, for as long as you use it.</td></tr>
+<tr><th scope="row">Selling fees</th><td><span class="yes">✓</span> Buyers check out through your own shop or Square link. We take 0% of your sales, ever.</td><td class="tradeoff">Beacons takes 9% of every sale on the Free and $10 Creator plans. Dropping that fee means the $30/mo Creator Plus tier.</td></tr>
+<tr><th scope="row">Ownership + branding</th><td><span class="yes">✓</span> Your domain, your page, no platform logo at any tier. Cancel the care plan and the site stays yours.</td><td>Custom domain starts at the $10 tier; removing the Beacons logo takes the $30 tier. Your page lives on their platform.</td></tr>
+<tr><th scope="row">Analytics + email</th><td>Premium includes a Google sign-in dashboard — views, clicks, traffic sources, devices, email capture, and a list you can export. Capture only — we never send campaigns for you.</td><td><span class="yes">✓</span> Real-time analytics plus actual email marketing: 50 sends a month free, 500 on Creator, unlimited on Creator Plus.</td></tr>
+<tr><th scope="row">Extra tools</th><td class="tradeoff">Trade-off: no media kit, courses, memberships, or auto-DMs. We build one thing — your page — and build it around you.</td><td><span class="yes">✓</span> Media kit that updates itself, digital store, brand-deal tools, and courses/memberships on higher tiers.</td></tr>
+<tr><th scope="row">Making changes</th><td class="tradeoff">Trade-off: no DIY editor yet. Small updates come through the optional $15/mo care plan, so changes are handled for you — not instant.</td><td><span class="yes">✓</span> Edit everything yourself, anytime, and see it live immediately.</td></tr>
+<tr><th scope="row">Getting started</th><td class="tradeoff">Trade-off: a custom build takes 2–5 days depending on tier, and you pay upfront.</td><td><span class="yes">✓</span> Sign up free and publish today, store and media kit included.</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note"><strong>Bottom line:</strong> pick Beacons if you want an all-in-one creator kit — store, media kit, email campaigns — and you are fine with monthly tiers and a 9% cut until the $30 plan. Pick DeckTech if you want a page that looks like nobody else’s, on your own domain, with 0% taken from your sales and no monthly bill.</p>
+
+<h2>How it works</h2>
+<div class="grid">
+<div class="card"><h3>1. Send your links</h3><p>Shop, socials, booking, email — paste them all, plus a photo or feed that shows your look.</p></div>
+<div class="card"><h3>2. I build it</h3><p>Your page, your colors, your products. You approve it before it goes live.</p></div>
+<div class="card"><h3>3. It’s yours</h3><p>Live on your own domain. No monthly platform bill, no logo you didn’t choose.</p></div>
+</div>
+
+<h2>Know what your link is doing</h2>
+<div class="grid">
+<div class="card"><h3>Every click counted</h3><p>See which buttons people actually tap — shop, booking, socials — ranked, with click rate.</p></div>
+<div class="card"><h3>Where traffic comes from</h3><p>Instagram, TikTok, Facebook, Google, or direct. Tag a post and watch that campaign land.</p></div>
+<div class="card"><h3>Your list, not theirs</h3><p>Email signups land in your dashboard with where each person came from. Export the list anytime — no platform holding your audience hostage.</p></div>
+</div>
+
+<h2>Build a list you actually own</h2>
+<div class="card no-tilt" style="max-width:560px;margin:0 auto">
+<div data-decktech-email-form data-brand="DeckTech Studios"
+     data-heading="Get launch updates"
+     data-sub="Occasional emails on new looks, features, and launch pricing. No spam."
+     data-button="Join the list"></div>
+</div>
+<p class="note">That form is the product: it drops into any page we build, signups show up in the
+dashboard next to your clicks and traffic sources, and the list exports to CSV whenever you want it.
+Capture only — we never send campaigns for you.</p>
+
+<section class="hero"><h2>Ready when you are</h2>
+<p class="sub">DM “LINK” to start.</p></section>
+<footer>DeckTech Studios · decktechstudios.com</footer>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('themeToggle');
+  var label=document.getElementById('themeToggleLabel');
+  function sync(){
+    var light=document.documentElement.dataset.theme==='light';
+    btn.setAttribute('aria-pressed',light?'true':'false');
+    btn.setAttribute('aria-label',light?'Switch to dark mode':'Switch to light mode');
+    label.textContent=light?'Dark':'Light';
+  }
+  btn.addEventListener('click',function(){
+    var next=document.documentElement.dataset.theme==='light'?'dark':'light';
+    document.documentElement.dataset.theme=next;
+    try{localStorage.setItem('decktech-theme',next);}catch(e){}
+    sync();
+  });
+  sync();
+})();
+</script>
+<script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script>
+(function(){
+  if(!window.React||!window.ReactDOM)return; /* page works fine without React */
+  var h=React.createElement;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* --- Aurora orbs + rising sparks (fixed background layer) --- */
+  function MotionLayer(){
+    var sparks=React.useMemo(function(){
+      var out=[];
+      for(var i=0;i<26;i++){
+        var size=3+Math.random()*5;
+        out.push(h('span',{key:i,className:'spark',style:{
+          left:(Math.random()*100)+'%',bottom:(-4+Math.random()*30)+'%',
+          width:size+'px',height:size+'px',
+          animationDuration:(9+Math.random()*10)+'s',
+          animationDelay:(-Math.random()*14)+'s'
+        }}));
+      }
+      return out;
+    },[]);
+    return h(React.Fragment,null,
+      h('div',{className:'orb orb-a'}),h('div',{className:'orb orb-b'}),h('div',{className:'orb orb-c'}),
+      reduced?null:sparks);
+  }
+  ReactDOM.createRoot(document.getElementById('react-motion')).render(h(MotionLayer));
+
+  /* --- Floating link chips in the hero, parallax with the mouse --- */
+  function HeroChips(){
+    var ref=React.useRef(null);
+    React.useEffect(function(){
+      if(reduced)return;
+      var hero=document.getElementById('hero'),raf=0;
+      function onMove(e){
+        var r=hero.getBoundingClientRect();
+        var x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+        cancelAnimationFrame(raf);
+        raf=requestAnimationFrame(function(){
+          if(!ref.current)return;
+          Array.prototype.forEach.call(ref.current.children,function(chip,i){
+            var depth=10+i*7;
+            chip.style.transform='translate('+(-x*depth)+'px,'+(-y*depth)+'px)';
+          });
+        });
+      }
+      hero.addEventListener('pointermove',onMove);
+      return function(){hero.removeEventListener('pointermove',onMove);cancelAnimationFrame(raf);};
+    },[]);
+    var labels=[['🛍 ','Shop'],['🎧 ','Listen'],['📅 ','Book me'],['💬 ','DM “LINK”']];
+    return h('div',{ref:ref,style:{position:'absolute',inset:0}},
+      labels.map(function(l,i){return h('span',{key:i,className:'chip chip-'+i},l[0],h('b',null,l[1]));}));
+  }
+  ReactDOM.createRoot(document.getElementById('hero-chips')).render(h(HeroChips));
+
+  /* --- Marquee strip (content duplicated for a seamless loop) --- */
+  var words=['YOUR COLORS','YOUR PRODUCTS','YOUR DOMAIN','NO MONTHLY BILL','ONE-TIME FEE','MOBILE-FIRST'];
+  var track=document.getElementById('marqueeTrack');
+  if(track){
+    var seq=words.concat(words).map(function(w,i){
+      return h('span',{key:i},w,' ',h('b',null,'✦'));
+    });
+    ReactDOM.createRoot(track).render(h(React.Fragment,null,seq));
+  }
+
+  /* --- Scroll reveal for headings and cards --- */
+  var targets=document.querySelectorAll('h2,.card,.note');
+  if(reduced||!('IntersectionObserver' in window)){
+    /* leave everything visible */
+  }else{
+    targets.forEach(function(el,i){
+      el.classList.add('reveal');
+      el.style.transitionDelay=((i%3)*90)+'ms';
+    });
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);
+          setTimeout(function(){en.target.style.transitionDelay='0ms';},900);}
+      });
+    },{threshold:.15});
+    targets.forEach(function(el){io.observe(el);});
+  }
+
+  /* --- 3D tilt on cards following the pointer --- */
+  if(!reduced&&window.matchMedia('(hover: hover)').matches){
+    document.querySelectorAll('.card:not(.no-tilt)').forEach(function(card){
+      card.addEventListener('pointermove',function(e){
+        var r=card.getBoundingClientRect();
+        var x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+        card.classList.add('tilting');
+        card.style.transform='perspective(900px) rotateY('+(x*7)+'deg) rotateX('+(-y*7)+'deg) translateY(-4px)';
+      });
+      card.addEventListener('pointerleave',function(){
+        card.classList.remove('tilting');card.style.transform='';
+      });
+    });
+  }
+
+  /* --- Sale prices count down from regular to launch price in view --- */
+  var prices=document.querySelectorAll('.price-now');
+  function countDown(el){
+    var from=+el.dataset.from,to=+el.dataset.to,start=null,dur=1100;
+    function step(t){
+      if(!start)start=t;
+      var p=Math.min((t-start)/dur,1),ease=1-Math.pow(1-p,3);
+      el.textContent='$'+Math.round(from+(to-from)*ease);
+      if(p<1)requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  if(!reduced&&'IntersectionObserver' in window){
+    var pio=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){countDown(en.target);pio.unobserve(en.target);}
+      });
+    },{threshold:.6});
+    prices.forEach(function(el){pio.observe(el);});
+  }
+})();
+</script>
+<script>
+/* SQUARE PAYMENT LINKS — paste the real Square links here (see README-square.md).
+   Empty = button stays disabled, never sends buyers to a guessed URL. */
+window.DECKTECH_SQUARE_LINKS={
+  starter:'https://square.link/u/y5Vwx2uO',    /* DeckTech Starter — $49 one-time */
+  signature:'https://square.link/u/IrhzrYuZ',  /* DeckTech Signature — $99 one-time */
+  premium:'https://square.link/u/FKg54bZE',    /* DeckTech Premium — $149 one-time */
+  carePlan:''    /* DeckTech Care Plan — $15/mo subscription */
+};
+(function(){
+  document.querySelectorAll('[data-square-tier]').forEach(function(a){
+    var url=(window.DECKTECH_SQUARE_LINKS||{})[a.dataset.squareTier];
+    if(url&&/^https:\/\//.test(url)){
+      a.href=url;a.target='_blank';a.rel='noopener';
+      a.removeAttribute('aria-disabled');
+    }else{
+      a.removeAttribute('href');
+      a.title='Checkout opening soon — DM LINK to start';
+      a.addEventListener('click',function(e){e.preventDefault();});
+    }
+  });
+})();
+</script>
+<script>window.DECKTECH_ANALYTICS={siteId:'decktechstudios',endpoint:'/api/track'};</script>
+<script defer src="analytics/tracker.js"></script>
+<script>window.DECKTECH_EMAIL={siteId:'decktechstudios',endpoint:'/api/subscribe'};</script>
+<script defer src="analytics/email-capture.js"></script>
+</body></html>
