@@ -39,11 +39,22 @@ table.compare th,table.compare td{padding:16px 18px;vertical-align:top;border-bo
 table.compare tr:last-child th,table.compare tr:last-child td{border-bottom:0}
 table.compare thead th{font-size:1.05rem}
 table.compare thead th:nth-child(2){color:var(--gold-text)}
-table.compare tbody th{width:24%;color:var(--muted)}
-table.compare td{width:38%;color:var(--list)}
+table.compare tbody th{width:19%;color:var(--muted)}
+table.compare td{width:27%;color:var(--list)}
+table.compare-3{min-width:880px}
+table.compare-3 thead th{vertical-align:bottom}
+table.compare-3 tbody th{position:sticky;left:0;background:var(--bg);z-index:1}
+html[data-theme="light"] table.compare-3 tbody th{background:#fff}
+table.compare-3 td:nth-child(2),table.compare-3 thead th:nth-child(2){background:rgba(245,197,66,.07)}
+.brand-head{display:flex;flex-direction:column;gap:2px}
+.brand-mark{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:12px;border:1px solid var(--border);background:var(--card);font-weight:900;letter-spacing:.02em;margin-bottom:8px}
+.brand-head.decktech .brand-mark{background:var(--gold);color:var(--cta-text);border-color:var(--gold)}
+.brand-name{font-size:1.12rem;font-weight:900;line-height:1.2}
+.brand-head.decktech .brand-name{color:var(--gold-text)}
+.brand-tag{font-size:.85rem;font-weight:600;color:var(--muted2)}
 .compare .yes{color:var(--gold-text);font-weight:900}
 .compare .tradeoff{color:var(--muted2)}
-@media (max-width:640px){table.compare{min-width:600px}table.compare th,table.compare td{padding:13px 14px}}
+@media (max-width:640px){table.compare-3{min-width:820px}table.compare th,table.compare td{padding:13px 14px}}
 /* React motion layer */
 #react-motion{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
 .wrap{position:relative;z-index:1}
@@ -115,42 +126,29 @@ html[data-theme="light"] .orb{opacity:.35}
 </div>
 <p class="note">Optional care plan: $15/mo for up to 4 small updates a month. <a data-square-tier="carePlan" data-track="Buy Care Plan $15/mo" aria-disabled="true" style="color:var(--gold-text);font-weight:800">Start care plan via Square</a>. Cancel anytime — the site and domain stay yours either way.</p>
 
-<h2>DeckTech vs. Linktree — straight up</h2>
-<p class="note" style="margin-top:-6px">Linktree is a good tool. The question is whether you want to rent a template every month, or own a page built around your brand.</p>
+<h2>DeckTech vs. Linktree vs. Beacons — straight up</h2>
+<p class="note" style="margin-top:-6px">Linktree and Beacons are good tools. The question is whether you want to rent a template every month, run an all-in-one creator kit, or own a page built around your brand. (Beacons prices as of December 2026.)</p>
 <div class="compare-wrap">
-<table class="compare">
-<thead><tr><th scope="col">What matters</th><th scope="col">DeckTech Studios</th><th scope="col">Linktree</th></tr></thead>
+<table class="compare compare-3">
+<thead><tr>
+<th scope="col">What matters</th>
+<th scope="col"><span class="brand-head decktech"><span class="brand-mark" aria-hidden="true">DT</span><span class="brand-name">DeckTech Studios</span><span class="brand-tag">Custom build · your domain</span></span></th>
+<th scope="col"><span class="brand-head"><span class="brand-mark" aria-hidden="true">L</span><span class="brand-name">Linktree</span><span class="brand-tag">Template platform · DIY</span></span></th>
+<th scope="col"><span class="brand-head"><span class="brand-mark" aria-hidden="true">B</span><span class="brand-name">Beacons</span><span class="brand-tag">All-in-one creator kit</span></span></th>
+</tr></thead>
 <tbody>
-<tr><th scope="row">The look</th><td><span class="yes">✓</span> Custom colors, photos, products, and motion built for your niche.</td><td>Fast templates and themes, but your page still lives inside their look and rules.</td></tr>
-<tr><th scope="row">Cost</th><td><span class="yes">✓</span> One-time build fee. Your domain is about $10–15 a year and stays yours.</td><td>Free to start; premium features mean a monthly subscription that keeps billing.</td></tr>
-<tr><th scope="row">Ownership</th><td><span class="yes">✓</span> Your domain, your page, no platform logo. Cancel the care plan and the site stays yours.</td><td>Your audience lands on Linktree’s platform, with features and branding tied to your plan.</td></tr>
-<tr><th scope="row">Selling</th><td><span class="yes">✓</span> Product cards with prices and buttons that send buyers straight to your shop or checkout.</td><td>Link buttons work well, but the page is built around links first, not your storefront.</td></tr>
-<tr><th scope="row">Analytics + email</th><td><span class="yes">✓</span> Premium includes a Google sign-in dashboard — views, clicks, traffic sources, devices, email capture, and a list you can export.</td><td>Analytics and audience tools are available, with the deeper features behind paid plans.</td></tr>
-<tr><th scope="row">Making changes</th><td class="tradeoff">Trade-off: no DIY editor yet. Small updates come through the optional $15/mo care plan, so changes are handled for you — not instant.</td><td><span class="yes">✓</span> Edit links yourself anytime and see changes immediately.</td></tr>
-<tr><th scope="row">Getting started</th><td class="tradeoff">Trade-off: a custom build takes 2–5 days depending on tier, and you pay upfront.</td><td><span class="yes">✓</span> Sign up and publish in minutes, with a free tier to test the waters.</td></tr>
+<tr><th scope="row">The look</th><td><span class="yes">✓</span> A page designed around your brand — your colors, photos, products, and motion, not a block layout.</td><td>Fast templates and themes, but your page still lives inside their look and rules.</td><td>Unlimited links and heavy customization, but you are arranging their blocks inside their system.</td></tr>
+<tr><th scope="row">Cost</th><td><span class="yes">✓</span> One-time build fee, then your domain at about $10–15 a year. No monthly platform bill.</td><td>Free to start; premium features mean a monthly subscription that keeps billing.</td><td>Free to start, then $10, $30, or $100 a month depending on tier — every month, for as long as you use it.</td></tr>
+<tr><th scope="row">Selling</th><td><span class="yes">✓</span> Product cards with prices; buyers check out through your own shop or Square link. We take 0% of your sales, ever.</td><td>Link buttons work well, but the page is built around links first, not your storefront.</td><td class="tradeoff">Built-in store, but Beacons takes 9% of every sale on the Free and $10 Creator plans. Dropping that fee means the $30/mo Creator Plus tier.</td></tr>
+<tr><th scope="row">Ownership + branding</th><td><span class="yes">✓</span> Your domain, your page, no platform logo at any tier. Cancel the care plan and the site stays yours.</td><td>Your audience lands on Linktree’s platform, with features and branding tied to your plan.</td><td>Custom domain starts at the $10 tier; removing the Beacons logo takes the $30 tier. Your page lives on their platform.</td></tr>
+<tr><th scope="row">Analytics + email</th><td>Premium includes a Google sign-in dashboard — views, clicks, traffic sources, devices, email capture, and a list you can export. Capture only — we never send campaigns for you.</td><td>Analytics and audience tools are available, with the deeper features behind paid plans.</td><td><span class="yes">✓</span> Real-time analytics plus actual email marketing: 50 sends a month free, 500 on Creator, unlimited on Creator Plus.</td></tr>
+<tr><th scope="row">Extra tools</th><td class="tradeoff">Trade-off: no media kit, courses, memberships, or auto-DMs. We build one thing — your page — and build it around you.</td><td>Focused on links and audience tools; it is not an all-in-one store, media kit, and course platform.</td><td><span class="yes">✓</span> Media kit that updates itself, digital store, brand-deal tools, and courses/memberships on higher tiers.</td></tr>
+<tr><th scope="row">Making changes</th><td class="tradeoff">Trade-off: no DIY editor yet. Small updates come through the optional $15/mo care plan, so changes are handled for you — not instant.</td><td><span class="yes">✓</span> Edit links yourself anytime and see changes immediately.</td><td><span class="yes">✓</span> Edit everything yourself, anytime, and see it live immediately.</td></tr>
+<tr><th scope="row">Getting started</th><td class="tradeoff">Trade-off: a custom build takes 2–5 days depending on tier, and you pay upfront.</td><td><span class="yes">✓</span> Sign up and publish in minutes, with a free tier to test the waters.</td><td><span class="yes">✓</span> Sign up free and publish today, store and media kit included.</td></tr>
 </tbody>
 </table>
 </div>
-<p class="note"><strong>Bottom line:</strong> pick Linktree if you want free, instant, and do-it-yourself. Pick DeckTech if you want your own domain, your own look, and no monthly platform bill.</p>
-
-<h2>DeckTech vs. Beacons — straight up</h2>
-<p class="note" style="margin-top:-6px">Beacons packs more into one account than almost anybody — page, store, media kit, email. The catch is in the fees and the monthly tiers. (Beacons prices as of December 2026.)</p>
-<div class="compare-wrap">
-<table class="compare">
-<thead><tr><th scope="col">What matters</th><th scope="col">DeckTech Studios</th><th scope="col">Beacons</th></tr></thead>
-<tbody>
-<tr><th scope="row">The look</th><td><span class="yes">✓</span> A page designed around your brand — your colors, photos, products, and motion, not a block layout.</td><td>Unlimited links and heavy customization, but you are arranging their blocks inside their system.</td></tr>
-<tr><th scope="row">Cost</th><td><span class="yes">✓</span> One-time build fee, then your domain at about $10–15 a year. No monthly platform bill.</td><td>Free to start, then $10, $30, or $100 a month depending on tier — every month, for as long as you use it.</td></tr>
-<tr><th scope="row">Selling fees</th><td><span class="yes">✓</span> Buyers check out through your own shop or Square link. We take 0% of your sales, ever.</td><td class="tradeoff">Beacons takes 9% of every sale on the Free and $10 Creator plans. Dropping that fee means the $30/mo Creator Plus tier.</td></tr>
-<tr><th scope="row">Ownership + branding</th><td><span class="yes">✓</span> Your domain, your page, no platform logo at any tier. Cancel the care plan and the site stays yours.</td><td>Custom domain starts at the $10 tier; removing the Beacons logo takes the $30 tier. Your page lives on their platform.</td></tr>
-<tr><th scope="row">Analytics + email</th><td>Premium includes a Google sign-in dashboard — views, clicks, traffic sources, devices, email capture, and a list you can export. Capture only — we never send campaigns for you.</td><td><span class="yes">✓</span> Real-time analytics plus actual email marketing: 50 sends a month free, 500 on Creator, unlimited on Creator Plus.</td></tr>
-<tr><th scope="row">Extra tools</th><td class="tradeoff">Trade-off: no media kit, courses, memberships, or auto-DMs. We build one thing — your page — and build it around you.</td><td><span class="yes">✓</span> Media kit that updates itself, digital store, brand-deal tools, and courses/memberships on higher tiers.</td></tr>
-<tr><th scope="row">Making changes</th><td class="tradeoff">Trade-off: no DIY editor yet. Small updates come through the optional $15/mo care plan, so changes are handled for you — not instant.</td><td><span class="yes">✓</span> Edit everything yourself, anytime, and see it live immediately.</td></tr>
-<tr><th scope="row">Getting started</th><td class="tradeoff">Trade-off: a custom build takes 2–5 days depending on tier, and you pay upfront.</td><td><span class="yes">✓</span> Sign up free and publish today, store and media kit included.</td></tr>
-</tbody>
-</table>
-</div>
-<p class="note"><strong>Bottom line:</strong> pick Beacons if you want an all-in-one creator kit — store, media kit, email campaigns — and you are fine with monthly tiers and a 9% cut until the $30 plan. Pick DeckTech if you want a page that looks like nobody else’s, on your own domain, with 0% taken from your sales and no monthly bill.</p>
+<p class="note"><strong>Bottom line:</strong> pick Linktree if you want free, instant, and do-it-yourself. Pick Beacons if you want an all-in-one creator kit — store, media kit, email campaigns — and you are fine with monthly tiers and a 9% cut until the $30 plan. Pick DeckTech if you want a page that looks like nobody else’s, on your own domain, with 0% taken from your sales and no monthly bill.</p>
 
 <h2>How it works</h2>
 <div class="grid">
