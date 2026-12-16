@@ -249,9 +249,9 @@ Capture only — we never send campaigns for you.</p>
       hero.addEventListener('pointermove',onMove);
       return function(){hero.removeEventListener('pointermove',onMove);cancelAnimationFrame(raf);};
     },[]);
-    var labels=[['🛍 ','Shop'],['🎧 ','Listen'],['📅 ','Book me'],['💬 ','Email us']];
+    var labels=[['📅 ','Book me',2],['💬 ','Email us',3]];
     return h('div',{ref:ref,style:{position:'absolute',inset:0}},
-      labels.map(function(l,i){return h('span',{key:i,className:'chip chip-'+i},l[0],h('b',null,l[1]));}));
+      labels.map(function(l,i){return h('span',{key:i,className:'chip chip-'+l[2]},l[0],h('b',null,l[1]));}));
   }
   ReactDOM.createRoot(document.getElementById('hero-chips')).render(h(HeroChips));
 
