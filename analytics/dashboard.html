@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>DeckTech Analytics + Email — Dashboard</title>
+<style>
+:root{--bg:#120826;--card:rgba(255,255,255,.07);--border:rgba(255,255,255,.16);--text:#fff;--muted:#cbbcf2;--gold:#f5c542}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 56px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{font-weight:900;letter-spacing:.04em}.logo span{color:var(--gold)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button,select,input{font:inherit;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--text);padding:8px 14px}
+button{cursor:pointer;font-weight:700}button:hover{border-color:var(--gold)}
+button.on{background:var(--gold);color:#1a0b33;border-color:var(--gold)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin:24px 0}
+.kpi,.panel{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:18px}
+.kpi b{display:block;font-size:2rem;line-height:1.1}.kpi span{color:var(--muted);font-size:.9rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:14px}
+h2{font-size:1.05rem;margin:0 0 12px}
+.row{display:grid;grid-template-columns:1fr auto;gap:10px;padding:6px 0;border-bottom:1px solid var(--border)}
+.row:last-child{border-bottom:0}.bar{height:8px;border-radius:99px;background:rgba(255,255,255,.12);margin-top:5px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold);border-radius:99px}
+.muted{color:var(--muted)}.small{font-size:.88rem}
+.days{display:flex;align-items:flex-end;gap:4px;height:130px;margin-top:8px}
+.day{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.day i{display:block;width:100%;max-width:34px;background:linear-gradient(180deg,var(--gold),#8b5cf6);border-radius:6px 6px 0 0;min-height:2px}
+.day span{font-size:.68rem;color:var(--muted);white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:.9rem}td,th{padding:7px 6px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+#status{margin:14px 0;color:var(--muted)}
+.empty{padding:26px;text-align:center;color:var(--muted)}
+</style></head><body><div class="wrap">
+<nav><div class="logo">DECK<span>TECH</span> ANALYTICS</div>
+<div class="controls">
+  <input id="siteId" size="18" aria-label="Site ID" placeholder="site id">
+  <button data-days="7">7 days</button><button data-days="30" class="on">30 days</button><button data-days="0">All</button>
+  <button id="refresh">Refresh</button><button id="csv">Export events CSV</button><button id="csvSubs">Export emails CSV</button>
+</div></nav>
+<section class="panel" id="authBar" style="margin-top:14px">
+  <div class="controls" style="justify-content:space-between">
+    <div id="authState">Checking sign-in…</div>
+    <div class="controls">
+      <span id="googleBtn"></span>
+      <select id="sitePick" aria-label="Your site" style="display:none"></select>
+      <button id="signOut" style="display:none">Sign out</button>
+    </div>
+  </div>
+  <p class="muted small" id="authHint" style="margin:8px 0 0">Premium clients: sign in with the Google account you bought with — your dashboard shows only your site. No password is stored here; Google handles sign-in.</p>
+</section>
+<p id="status">Loading…</p>
+<section class="kpis">
+  <div class="kpi"><b id="kViews">–</b><span>Page views</span></div>
+  <div class="kpi"><b id="kVisitors">–</b><span>Unique visitors</span></div>
+  <div class="kpi"><b id="kClicks">–</b><span>Link clicks</span></div>
+  <div class="kpi"><b id="kCtr">–</b><span>Click rate (clicks ÷ views)</span></div>
+  <div class="kpi"><b id="kSessions">–</b><span>Sessions</span></div>
+  <div class="kpi"><b id="kSubs">–</b><span>Email subscribers (in range)</span></div>
+  <div class="kpi"><b id="kSubRate">–</b><span>Signup rate (subscribers ÷ views)</span></div>
+</section>
+<section class="panel"><h2>Views per day</h2><div class="days" id="daysChart"></div></section>
+<div class="grid">
+  <section class="panel"><h2>Top links clicked</h2><div id="topLinks"></div></section>
+  <section class="panel"><h2>Traffic sources</h2><div id="sources"></div></section>
+  <section class="panel"><h2>Devices</h2><div id="devices"></div></section>
+  <section class="panel"><h2>Browsers</h2><div id="browsers"></div></section>
+  <section class="panel"><h2>Campaigns (utm_campaign)</h2><div id="campaigns"></div></section>
+  <section class="panel"><h2>Destinations</h2><div id="dests"></div></section>
+</div>
+<section class="panel" style="margin-top:14px"><h2>Email subscribers — capture only, no campaigns sent</h2>
+<div id="subs"></div>
+<p class="muted small">Export the emails CSV and import it into the email provider of your choice.
+Consent text + timestamp are kept with every signup. Remove deletes the record.</p></section>
+<section class="panel" style="margin-top:14px"><h2>Recent events</h2><div id="recent"></div></section>
+<p class="muted small">Phase 1: page views, link clicks, traffic source, device/browser. Phase 2: email capture only — subscribers are stored, never emailed from here. No cookies, no IP addresses stored, Do Not Track honored.
+Local preview reads this browser's stored events; deployed, clients sign in with Google and see only their own site (admin key remains as owner fallback).</p>
+<div class="controls">
+  <button id="demo">Load labeled demo data</button>
+  <button id="clearLocal">Clear local data</button>
+  <button id="setKey">Set admin key</button>
+</div>
+</div>
+<script>/* Phase 3: paste the Google OAuth client ID here (public value, not a secret).
+   Same value goes in the API app setting GOOGLE_CLIENT_ID. See README-phase3.md. */
+window.DECKTECH_GOOGLE_CLIENT_ID='';</script>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script>
+(function(){
+'use strict';
+var LOCAL_KEY='decktech-analytics-events';
+var SUBS_KEY='decktech-email-subscribers';
+var days=30, events=[], subscribers=[], subsNote='', sourceNote='';
+var me=null; /* /api/me result: {authenticated, role, email, sites} */
+function idToken(){try{return sessionStorage.getItem('decktech-id-token')||''}catch(e){return ''}}
+function authHeaders(){
+  var h={}, t=idToken(), k=adminKey();
+  if(t)h['Authorization']='Bearer '+t;
+  if(k)h['x-admin-key']=k;
+  return h;
+}
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function siteId(){return ($('siteId').value||'').trim()}
+function inRange(ev){
+  if(!days)return true;
+  return Date.now()-new Date(ev.ts).getTime()<=days*864e5;
+}
+function filtered(){
+  var sid=siteId();
+  return events.filter(function(e){return inRange(e)&&(!sid||e.siteId===sid)});
+}
+function countBy(list,key){
+  var m={};list.forEach(function(e){var k=e[key]||'(none)';m[k]=(m[k]||0)+1});
+  return Object.keys(m).map(function(k){return[k,m[k]]}).sort(function(a,b){return b[1]-a[1]});
+}
+function renderList(el,pairs,total){
+  if(!pairs.length){el.innerHTML='<div class="empty">No data yet.</div>';return}
+  var max=pairs[0][1];
+  el.innerHTML=pairs.slice(0,10).map(function(p){
+    var pct=total?Math.round(p[1]/total*100):0;
+    return '<div class="row"><div>'+esc(p[0])+'<div class="bar"><i style="width:'+Math.round(p[1]/max*100)+'%"></i></div></div>'+
+      '<div><b>'+p[1]+'</b> <span class="muted">'+pct+'%</span></div></div>';
+  }).join('');
+}
+function render(){
+  var evs=filtered();
+  var views=evs.filter(function(e){return e.type==='pageview'});
+  var clicks=evs.filter(function(e){return e.type==='click'});
+  var uniq=function(list,key){var s={};list.forEach(function(e){s[e[key]]=1});return Object.keys(s).length};
+  $('kViews').textContent=views.length;
+  $('kVisitors').textContent=uniq(evs,'visitorId');
+  $('kClicks').textContent=clicks.length;
+  $('kCtr').textContent=views.length?Math.round(clicks.length/views.length*100)+'%':'–';
+  $('kSessions').textContent=uniq(evs,'sessionId');
+  $('status').textContent=sourceNote+' · '+evs.length+' events in range'+(siteId()?' · site "'+siteId()+'"':' · all sites');
+  /* daily chart */
+  var n=days||30, buckets=[], labels=[];
+  for(var i=n-1;i>=0;i--){
+    var d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-i);
+    buckets.push(0);labels.push((d.getMonth()+1)+'/'+d.getDate());
+    var start=d.getTime(),end=start+864e5;
+    views.forEach(function(e){var t=new Date(e.ts).getTime();if(t>=start&&t<end)buckets[buckets.length-1]++});
+  }
+  var max=Math.max.apply(null,buckets.concat([1]));
+  $('daysChart').innerHTML=buckets.map(function(v,i){
+    return '<div class="day" title="'+labels[i]+': '+v+' views"><i style="height:'+Math.max(2,Math.round(v/max*100))+'px"></i><span>'+(n<=14||i%5===0?labels[i]:'')+'</span></div>';
+  }).join('');
+  renderList($('topLinks'),countBy(clicks,'label'),clicks.length);
+  renderList($('sources'),countBy(views,'source'),views.length);
+  renderList($('devices'),countBy(views,'device'),views.length);
+  renderList($('browsers'),countBy(views,'browser'),views.length);
+  renderList($('campaigns'),countBy(views.filter(function(e){return e.campaign}),'campaign'),views.length);
+  renderList($('dests'),countBy(clicks,'destHost'),clicks.length);
+  var subsInRange=subscribers.filter(function(x){
+    var sid=siteId(); if(sid&&x.siteId!==sid)return false;
+    if(!days)return true;
+    return Date.now()-new Date(x.firstSeen||x.ts).getTime()<=days*864e5;
+  });
+  $('kSubs').textContent=subsInRange.length;
+  $('kSubRate').textContent=views.length?Math.round(subsInRange.length/views.length*100)+'%':'–';
+  var subsSorted=subsInRange.slice().sort(function(a,b){
+    return new Date(b.firstSeen||b.ts)-new Date(a.firstSeen||a.ts)});
+  $('subs').innerHTML=(subsNote?'<p class="muted small">'+esc(subsNote)+'</p>':'')+
+    (subsSorted.length?'<table><tr><th>Email</th><th>Name</th><th>Signed up</th><th>Source</th><th>Campaign</th><th></th></tr>'+
+    subsSorted.slice(0,50).map(function(x){return '<tr><td>'+esc(x.email)+(x.pendingSync?' <span class="muted">(local only)</span>':'')+
+      '</td><td>'+esc(x.name||'')+'</td><td>'+esc(new Date(x.firstSeen||x.ts).toLocaleString())+
+      '</td><td>'+esc(x.source||'')+'</td><td>'+esc(x.campaign||'')+
+      '</td><td><button data-remove-sub="'+esc(x.email)+'" data-sub-site="'+esc(x.siteId)+'">Remove</button></td></tr>'}).join('')+'</table>'+
+    (subsSorted.length>50?'<p class="muted small">Showing newest 50 of '+subsSorted.length+' — export CSV for the full list.</p>':'')
+    :'<div class="empty">No subscribers yet — add the email form to a page and signups land here.</div>');
+  document.querySelectorAll('[data-remove-sub]').forEach(function(b){
+    b.addEventListener('click',function(){removeSub(b.dataset.subSite,b.dataset.removeSub)});
+  });
+  var recent=evs.slice().sort(function(a,b){return new Date(b.ts)-new Date(a.ts)}).slice(0,25);
+  $('recent').innerHTML=recent.length?'<table><tr><th>When</th><th>Type</th><th>Detail</th><th>Source</th><th>Device</th></tr>'+
+    recent.map(function(e){return '<tr><td>'+esc(new Date(e.ts).toLocaleString())+'</td><td>'+esc(e.type)+'</td><td>'+
+      esc(e.type==='click'?(e.label||'')+' → '+(e.destHost||''):e.type==='email_signup'?'Email signup':e.path||'')+'</td><td>'+esc(e.source)+'</td><td>'+esc(e.device)+'</td></tr>'}).join('')+'</table>'
+    :'<div class="empty">No events yet — open the site, click a link, then Refresh.</div>';
+}
+function loadLocalSubs(){
+  try{subscribers=JSON.parse(localStorage.getItem(SUBS_KEY)||'[]')}catch(e){subscribers=[]}
+  subsNote='Local preview subscribers (this browser)';
+}
+function loadLocal(){
+  try{events=JSON.parse(localStorage.getItem(LOCAL_KEY)||'[]')}catch(e){events=[]}
+  loadLocalSubs();
+  sourceNote='Local preview data (this browser)';
+  render();
+}
+function adminKey(){try{return sessionStorage.getItem('decktech-admin-key')||''}catch(e){return ''}}
+function loadSubs(){
+  if(location.protocol==='file:'){loadLocalSubs();render();return}
+  var key=adminKey();
+  fetch('/api/subscribers'+(siteId()?'?siteId='+encodeURIComponent(siteId()):''),
+        {headers:authHeaders()})
+    .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
+    .then(function(data){subscribers=data.subscribers||[];subsNote='Live Azure subscribers';render()})
+    .catch(function(){loadLocalSubs();render()});
+}
+function removeSub(sid,email){
+  if(!confirm('Remove '+email+' from the list? This deletes the record.'))return;
+  function dropLocal(){
+    subscribers=subscribers.filter(function(x){return !(x.siteId===sid&&x.email===email)});
+    try{
+      var all=JSON.parse(localStorage.getItem(SUBS_KEY)||'[]')
+        .filter(function(x){return !(x.siteId===sid&&x.email===email)});
+      localStorage.setItem(SUBS_KEY,JSON.stringify(all));
+    }catch(e){}
+    render();
+  }
+  if(location.protocol==='file:'){dropLocal();return}
+  fetch('/api/subscribers?siteId='+encodeURIComponent(sid)+'&email='+encodeURIComponent(email),
+        {method:'DELETE',headers:authHeaders()})
+    .then(function(r){if(!r.ok)throw new Error(r.status);dropLocal()})
+    .catch(function(){alert('Could not remove — set the admin key and try again.')});
+}
+function load(){
+  loadSubs();
+  if(location.protocol==='file:'){loadLocal();return}
+  var key=adminKey();
+  fetch('/api/stats?days='+(days||3650)+(siteId()?'&siteId='+encodeURIComponent(siteId()):''),
+        {headers:authHeaders()})
+    .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
+    .then(function(data){events=data.events||[];sourceNote='Live Azure data';render()})
+    .catch(function(){loadLocal()});
+}
+document.querySelectorAll('[data-days]').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('[data-days]').forEach(function(x){x.classList.remove('on')});
+    b.classList.add('on');days=+b.dataset.days;load();
+  });
+});
+$('refresh').addEventListener('click',load);
+$('siteId').addEventListener('change',load);
+$('setKey').addEventListener('click',function(){
+  var k=prompt('Analytics admin key (stored for this browser session only):');
+  if(k){try{sessionStorage.setItem('decktech-admin-key',k)}catch(e){}loadMe();load()}
+});
+$('clearLocal').addEventListener('click',function(){
+  if(confirm('Clear locally stored preview events and subscribers in this browser?')){
+    try{localStorage.removeItem(LOCAL_KEY);localStorage.removeItem(SUBS_KEY)}catch(e){}loadLocal();
+  }
+});
+$('csv').addEventListener('click',function(){
+  var cols=['ts','type','siteId','label','href','source','medium','campaign','device','browser','os','path','visitorId','sessionId'];
+  var lines=[cols.join(',')].concat(filtered().map(function(e){
+    return cols.map(function(c){return '"'+String(e[c]==null?'':e[c]).replace(/"/g,'""')+'"'}).join(',');
+  }));
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/csv'}));
+  a.download='decktech-analytics.csv';a.click();URL.revokeObjectURL(a.href);
+});
+$('csvSubs').addEventListener('click',function(){
+  var sid=siteId();
+  var list=subscribers.filter(function(x){return !sid||x.siteId===sid});
+  var cols=['email','name','siteId','status','firstSeen','lastSeen','signupCount','source','medium','campaign','device','browser','consentText'];
+  var lines=[cols.join(',')].concat(list.map(function(x){
+    return cols.map(function(c){return '"'+String(x[c]==null?'':x[c]).replace(/"/g,'""')+'"'}).join(',');
+  }));
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/csv'}));
+  a.download='decktech-subscribers.csv';a.click();URL.revokeObjectURL(a.href);
+});
+$('demo').addEventListener('click',function(){
+  /* Clearly labeled sample data so the dashboard can be demoed to a client. */
+  var srcs=['instagram','tiktok','facebook','direct','google','youtube'];
+  var links=[['Shop — Hoodie','freshstartapparel.shop'],['Shop — Tees','freshstartapparel.shop'],
+             ['Instagram','instagram.com'],['Book me','cal.com'],['Listen','open.spotify.com']];
+  var devs=['mobile','mobile','mobile','desktop','tablet'];
+  var out=[];
+  for(var i=0;i<240;i++){
+    var t=new Date(Date.now()-Math.random()*29*864e5);
+    var base={v:1,siteId:'demo-client',ts:t.toISOString(),visitorId:'demo-v'+(i%70),
+      sessionId:'demo-s'+i,path:'/',source:srcs[i%srcs.length],medium:'',campaign:i%5?'':'launch',
+      device:devs[i%devs.length],browser:i%3?'Chrome':'Safari',os:i%3?'Android':'iOS'};
+    out.push(Object.assign({type:'pageview'},base));
+    if(i%5<2){var l=links[i%links.length];
+      out.push(Object.assign({type:'click',label:l[0],destHost:l[1],href:'https://'+l[1]+'/'},base));}
+  }
+  try{
+    var all=JSON.parse(localStorage.getItem(LOCAL_KEY)||'[]').concat(out);
+    localStorage.setItem(LOCAL_KEY,JSON.stringify(all));
+  }catch(e){}
+  var demoSubs=[];
+  for(var j=0;j<38;j++){
+    var st=new Date(Date.now()-Math.random()*29*864e5).toISOString();
+    demoSubs.push({v:1,siteId:'demo-client',email:'demo-fan-'+j+'@example.com',name:'',
+      status:'subscribed',consent:true,consentText:'Demo data — not a real signup',
+      firstSeen:st,lastSeen:st,ts:st,signupCount:1,source:srcs[j%srcs.length],
+      campaign:j%5?'':'launch',device:devs[j%devs.length],browser:'Chrome'});
+  }
+  try{
+    var allSubs=JSON.parse(localStorage.getItem(SUBS_KEY)||'[]').concat(demoSubs);
+    localStorage.setItem(SUBS_KEY,JSON.stringify(allSubs));
+  }catch(e){}
+  $('siteId').value='demo-client';loadLocal();
+});
+function renderAuth(){
+  var el=$('authState'), pick=$('sitePick');
+  if(location.protocol==='file:'){
+    el.innerHTML='<b>Local preview</b> <span class="muted">— Google sign-in activates once deployed on decktechstudios.com. Demo/local data below.</span>';
+    $('googleBtn').style.display='none';return;
+  }
+  if(me&&me.authenticated&&me.role==='admin'){
+    el.innerHTML='Signed in as <b>admin</b>'+(me.email?' ('+esc(me.email)+')':'')+' <span class="muted">— all sites</span>';
+  }else if(me&&me.authenticated&&me.role==='client'){
+    el.innerHTML='Signed in as <b>'+esc(me.email)+'</b> <span class="muted">— your site'+(me.sites.length>1?'s':'')+': '+esc(me.sites.join(', '))+'</span>';
+  }else if(me&&me.authenticated){
+    el.innerHTML='Signed in as <b>'+esc(me.email)+'</b> — <span class="muted">no dashboard on file for this Google account yet. Bought Premium with a different email? Sign out and use that one, or DM LINK and we will hook it up.</span>';
+  }else{
+    el.innerHTML='<b>Client login</b> <span class="muted">— sign in with Google to see your numbers.</span>';
+  }
+  $('signOut').style.display=(me&&me.authenticated)?'':'none';
+  $('googleBtn').style.display=(me&&me.authenticated)?'none':'';
+  if(me&&me.role==='client'&&me.sites.length){
+    pick.innerHTML=me.sites.map(function(x){return '<option value="'+esc(x)+'">'+esc(x)+'</option>'}).join('');
+    pick.style.display=me.sites.length>1?'':'none';
+    $('siteId').value=me.sites[0];
+    $('siteId').readOnly=true;
+    $('siteId').title='Your site (locked to your account)';
+  }else{
+    pick.style.display='none';
+    $('siteId').readOnly=false;
+  }
+}
+function loadMe(){
+  if(location.protocol==='file:'){renderAuth();return}
+  fetch('/api/me',{headers:authHeaders()})
+    .then(function(r){return r.json()})
+    .then(function(data){me=data;renderAuth();if(me.role==='client')load();})
+    .catch(function(){renderAuth()});
+}
+function initGoogle(){
+  if(location.protocol==='file:')return;
+  var cid=window.DECKTECH_GOOGLE_CLIENT_ID||'';
+  if(!cid){
+    $('authHint').textContent='Google sign-in is not configured yet (client ID pending — see README-phase3.md). Owner fallback: Set admin key below.';
+    return;
+  }
+  var tries=0;
+  (function wait(){
+    if(window.google&&google.accounts&&google.accounts.id){
+      google.accounts.id.initialize({client_id:cid,callback:function(resp){
+        try{sessionStorage.setItem('decktech-id-token',resp.credential)}catch(e){}
+        loadMe();load();
+      }});
+      google.accounts.id.renderButton($('googleBtn'),{theme:'filled_black',size:'large',text:'signin_with',shape:'pill'});
+    }else if(++tries<50){setTimeout(wait,200)}
+  })();
+}
+$('sitePick').addEventListener('change',function(){$('siteId').value=this.value;load()});
+$('signOut').addEventListener('click',function(){
+  try{sessionStorage.removeItem('decktech-id-token')}catch(e){}
+  if(window.google&&google.accounts&&google.accounts.id)google.accounts.id.disableAutoSelect();
+  me=null;renderAuth();loadLocal();
+});
+initGoogle();loadMe();
+load();
+})();
+</script></body></html>

@@ -1,0 +1,1 @@
+{"dependencies": {"@azure/data-tables": "^13.2.2"}, "description": "DeckTech Analytics + Email Capture + Client Login API (Azure Static Web Apps managed functions)", "engines": {"node": ">=18"}, "name": "decktech-analytics-api", "private": true, "version": "1.2.0"}
