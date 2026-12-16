@@ -51,9 +51,13 @@ html[data-theme="light"] .icon-sun{display:none}
 .cta{display:inline-block;margin:24px 6px 0;padding:14px 26px;border-radius:999px;background:var(--gold);color:var(--cta-text);font-weight:800;text-decoration:none}
 .cta.alt{background:transparent;color:var(--text);border:2px solid var(--alt-border)}
 h2{text-align:center;margin:52px 0 18px;font-size:1.7rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:18px}
+.grid>*{min-width:0}
 .card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:22px;transition:background-color .25s ease,border-color .25s ease}
-.card img{width:100%;border-radius:14px;display:block}
+.card picture{display:block}
+.card img{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:14px;display:block}
+.demo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.demo-grid{grid-template-columns:minmax(0,1fr)}.demo-grid .card{width:min(100%,380px);margin:0 auto;padding:16px}}
 .price{font-size:2rem;font-weight:900;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}.price small{font-size:.95rem;font-weight:600;color:var(--price-small)}
 .was{font-size:1.25rem;font-weight:700;color:var(--muted3);text-decoration:line-through;text-decoration-thickness:2px}
 .save{font-size:.78rem;font-weight:900;letter-spacing:.04em;background:var(--gold);color:var(--cta-text);border-radius:999px;padding:3px 9px;align-self:center}
@@ -137,7 +141,7 @@ html[data-theme="light"] .orb{opacity:.35}
 <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
 
 <h2>Three looks, one build</h2>
-<div class="grid">
+<div class="grid demo-grid">
 <div class="card"><picture><source srcset="demo-1-fitness-coach.webp" type="image/webp"><img src="demo-1-fitness-coach.jpg" alt="Custom neon link-in-bio website demo for a fitness coach" width="900" height="1600" loading="lazy" decoding="async"></picture><h3>Neon</h3><p>Bold, high-energy. Built for coaches and fitness creators.</p></div>
 <div class="card"><picture><source srcset="demo-2-musician.webp" type="image/webp"><img src="demo-2-musician.jpg" alt="Custom glass link-in-bio website demo for a musician" width="900" height="1600" loading="lazy" decoding="async"></picture><h3>Glass</h3><p>Clean glass cards over your artwork. Built for musicians.</p></div>
 <div class="card"><picture><source srcset="demo-3-beauty.webp" type="image/webp"><img src="demo-3-beauty.jpg" alt="Custom blush link-in-bio website demo for a beauty creator" width="900" height="1600" loading="lazy" decoding="async"></picture><h3>Blush</h3><p>Soft and polished. Built for beauty and lifestyle creators.</p></div>
