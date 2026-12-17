@@ -182,7 +182,7 @@ html[data-theme="light"] .orb{opacity:.35}
 </tbody>
 </table>
 </div>
-<p class="note"><strong>Bottom line:</strong> pick Linktree if you want free, instant, and do-it-yourself. Pick Beacons if you want an all-in-one creator kit — store, media kit, email campaigns — and you are fine with monthly tiers and a 9% cut until the $30 plan. Pick DeckTech if you want a page that looks like nobody else’s, on your own domain, with 0% taken from your sales and no monthly bill.</p>
+<p class="note"><strong>Bottom line:</strong> pick Linktree if you want free, instant, and do-it-yourself. Pick Beacons if you want an all-in-one creator kit — store, media kit, email campaigns — and you are fine with monthly tiers and a 9% cut until the $30 plan. Pick DeckTech if you want a page that looks like nobody else’s, on your own domain, with 0% taken from your sales and no monthly bill. As a Linktree alternative, DeckTech builds you a custom link-in-bio site you own outright. More answers in our <a href="faq.html">FAQ</a>.</p>
 
 <h2>How it works</h2>
 <div class="grid">
@@ -233,9 +233,10 @@ Capture only — we never send campaigns for you.</p>
   sync();
 })();
 </script>
-<script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
-<script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script defer crossorigin src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script defer crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
 <script>
+window.addEventListener("DOMContentLoaded",function(){
 (function(){
   if(!window.React||!window.ReactDOM)return; /* page works fine without React */
   var h=React.createElement;
@@ -353,6 +354,7 @@ Capture only — we never send campaigns for you.</p>
     prices.forEach(function(el){pio.observe(el);});
   }
 })();
+});
 </script>
 <script>
 /* SQUARE PAYMENT LINKS — paste the real Square links here (see README-square.md).
